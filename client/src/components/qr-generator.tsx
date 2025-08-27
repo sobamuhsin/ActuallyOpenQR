@@ -11,9 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { z } from "zod";
 
-const formSchema = insertQrCodeSchema.extend({
-  targetUrl: z.string().url("Please enter a valid URL"),
-});
+const formSchema = insertQrCodeSchema;
 
 type FormData = z.infer<typeof formSchema>;
 

@@ -14,7 +14,25 @@ import { useState } from "react";
 
 const formSchema = z.object({
   qrId: z.string().min(1, "QR Code ID is required"),
-  targetUrl: z.string().url("Please enter a valid URL"),
+  targetUrl: z.string().min(1, "URL is required").transform((url, ctx) => {
+    // If URL doesn't start with protocol, add https://
+    if (!url.match(/^https?:\/\//)) {
+      url = 'https://' + url;
+    }
+    
+    // Validate the final URL
+    try {
+      new URL(url);
+      return url;
+    } catch {
+      ctx.addIssue({
+        code: z.ZodIssueCode.invalid_string,
+        validation: "url",
+        message: "Please enter a valid URL",
+      });
+      return z.NEVER;
+    }
+  }),
   securityPhrase: z.string().min(1, "Security phrase is required"),
 });
 

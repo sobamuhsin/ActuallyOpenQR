@@ -20,12 +20,33 @@ export const insertUserSchema = createInsertSchema(users).pick({
   password: true,
 });
 
-export const insertQrCodeSchema = createInsertSchema(qrCodes).pick({
-  targetUrl: true,
+// Custom URL validation that accepts URLs without protocol
+const urlWithOptionalProtocol = z.string().min(1, "URL is required").transform((url, ctx) => {
+  // If URL doesn't start with protocol, add https://
+  if (!url.match(/^https?:\/\//)) {
+    url = 'https://' + url;
+  }
+  
+  // Validate the final URL
+  try {
+    new URL(url);
+    return url;
+  } catch {
+    ctx.addIssue({
+      code: z.ZodIssueCode.invalid_string,
+      validation: "url",
+      message: "Please enter a valid URL",
+    });
+    return z.NEVER;
+  }
+});
+
+export const insertQrCodeSchema = z.object({
+  targetUrl: urlWithOptionalProtocol,
 });
 
 export const updateQrCodeSchema = z.object({
-  targetUrl: z.string().url(),
+  targetUrl: urlWithOptionalProtocol,
   securityPhrase: z.string(),
 });
 
