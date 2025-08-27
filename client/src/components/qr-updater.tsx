@@ -119,9 +119,9 @@ export function QrUpdater({ onUpdateSuccess }: QrUpdaterProps) {
                 New Target URL
               </Label>
               <Input 
-                type="url" 
+                type="text" 
                 id="new-target-url" 
-                placeholder="https://newdestination.com"
+                placeholder="newdestination.com or https://newdestination.com"
                 data-testid="input-new-target-url"
                 {...form.register("targetUrl")}
               />

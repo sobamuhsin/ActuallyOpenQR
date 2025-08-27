@@ -77,9 +77,9 @@ export function QrGenerator({ onQrGenerated }: QrGeneratorProps) {
               Target URL
             </Label>
             <Input 
-              type="url" 
+              type="text" 
               id="target-url" 
-              placeholder="https://example.com"
+              placeholder="example.com or https://example.com"
               data-testid="input-target-url"
               {...form.register("targetUrl")}
             />
