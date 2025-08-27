@@ -1,6 +1,7 @@
 import { QrGenerator } from "@/components/qr-generator";
 import { QrUpdater } from "@/components/qr-updater";
 import { QrResult } from "@/components/qr-result";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useState } from "react";
 
 interface QrCodeData {
@@ -30,9 +31,15 @@ export default function Home() {
       {/* Header */}
       <header className="bg-card border-b border-border shadow-sm">
         <div className="max-w-4xl mx-auto px-4 py-6">
-          <div className="flex items-center justify-center space-x-3">
-            <i className="fas fa-qrcode text-primary text-3xl"></i>
-            <h1 className="text-2xl font-bold text-foreground">Dynamic QR Generator</h1>
+          <div className="flex items-center justify-between">
+            <div className="flex-1"></div>
+            <div className="flex items-center justify-center space-x-3">
+              <i className="fas fa-qrcode text-primary text-3xl"></i>
+              <h1 className="text-2xl font-bold text-foreground">Dynamic QR Generator</h1>
+            </div>
+            <div className="flex-1 flex justify-end">
+              <ThemeToggle />
+            </div>
           </div>
           <p className="text-center text-muted-foreground mt-2">Generate secure, updatable QR codes without registration</p>
         </div>
